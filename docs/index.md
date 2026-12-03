@@ -12,5 +12,3 @@ Actions.
 3. После слияния в `main` MkDocs собирает статический сайт.
 4. GitHub Pages публикует артефакт сборки.
    Адрес будущего сайта: `https://zverobot1k.github.io/devops-docs/`.
-
-[Тестовая ссылка](missing-page.md)
