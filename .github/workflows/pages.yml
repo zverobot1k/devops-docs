@@ -8,9 +8,9 @@ on:
       - "mkdocs.yml"
       - "requirements-dev.txt"
       - ".github/workflows/pages.yml"
-    workflow_dispatch:
+  workflow_dispatch:
 
-# ИНЦИДЕНТ 2: прав для публикации пока недостаточно (нет id-token: write).
+# ИНЦИДЕНТ 2: намеренно отсутствует id-token: write для воспроизведения ошибки публикации.
 permissions:
   contents: read
   pages: write
@@ -19,13 +19,13 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
-obs:
+jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
@@ -49,14 +49,13 @@ obs:
         with:
           path: site
 
-deploy:
-  needs: build
-  runs-on: ubuntu-latest
-  environment:
-    name: github-pages
-    url: ${{ steps.deployment.outputs.page_url }}
-
-  steps:
-    - name: Deploy to GitHub Pages
-      id: deployment
-      uses: actions/deploy-pages@v5
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
